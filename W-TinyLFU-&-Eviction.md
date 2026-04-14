@@ -12,11 +12,11 @@ Unlike a flat map, our memory engine is divided into three distinct segments to 
 
 ```mermaid
 graph LR
-    A[New Data] --> B(Window Cache 1%)
-    B --> C{Admission Filter}
-    C -->|Winner| D(Protected 80%)
-    C -->|Loser| E(Probation 19%)
-    E -->|Evicted| F[Discarded]
+    A["New Data"] --> B("Window Cache 1%")
+    B --> C{"Admission Filter"}
+    C -- "Winner" --> D("Protected 80%")
+    C -- "Loser" --> E("Probation 19%")
+    E -- "Evicted" --> F["Discarded"]
 ```
 
 1. Window Cache (1%): All new entries start here. It captures immediate bursts of traffic (recency).
