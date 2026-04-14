@@ -5,8 +5,8 @@
 ### 1. The 256-Shard Strategy
 To scale across multiple CPU cores, `cachex` avoids a single global lock. Instead, we use **256 independent shards**.
 
-- **Bitwise Routing:** We avoid the modulo operator `%` because it involves integer division, which is expensive for the CPU. Instead, we use a bitwise AND mask:
-  $$index = hash \& 0xFF$$
+- **Bitwise Routing:** We avoid the modulo operator `%` because it involves integer division, which is expensive for the CPU. Instead, we use a bitwise AND mask: `index = hash & 0xFF`. 
+This operation takes exactly 1 clock cycle...
   This operation takes exactly **1 clock cycle**, ensuring the routing layer has near-zero overhead.
 - **Lock Contention:** By splitting the keyspace into 256 segments, we ensure that the probability of two goroutines colliding on the same lock is mathematically minimized, even on 64+ core machines.
 
